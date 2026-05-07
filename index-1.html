@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>MYCITY</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+
+    body {
+      background-color: whitesmoke;
+      font-family: Arial, sans-serif;
+      color: rgb(50, 50, 50);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Navbar */
+    .navbar {
+      background-color: rgb(80, 40, 120) !important;
+    }
+
+    .navbar-brand,
+    .nav-link {
+      color: white !important;
+    }
+
+    /* Hero Section */
+    .hero {
+      background-color: rgb(120, 70, 170);
+      color: white;
+      padding: 80px 20px;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: 50px;
+      font-weight: bold;
+    }
+
+    .hero p {
+      font-size: 20px;
+    }
+
+    /* Landmark Cards */
+    .landmark-card {
+      background-color: white;
+      border-radius: 15px;
+      padding: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .landmark-card img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    .landmark-card p {
+      color: gray;
+      line-height: 1.7;
+    }
+
+    /* Landmark Colors */
+    .fort-title {
+      color: rgb(200, 60, 60);
+      font-family: Georgia, serif;
+    }
+
+    .garden-title {
+      color: rgb(40, 140, 70);
+      font-family: cursive;
+    }
+
+    .museum-title {
+      color: rgb(50, 80, 180);
+      font-family: Verdana, sans-serif;
+    }
+
+    /* Button */
+    .info-btn {
+      background-color: rgb(80, 40, 120);
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+    }
+
+    /* Info Box */
+    .info-box {
+      background-color: rgb(240, 240, 240);
+      padding: 15px;
+      border-radius: 10px;
+      margin-top: 15px;
+    }
+
+    /* Footer */
+    footer {
+      background-color: rgb(80, 40, 120);
+      color: white;
+      text-align: center;
+      padding: 18px;
+      margin-top: auto;
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark">
+
+    <div class="container">
+
+      <a class="navbar-brand fw-bold fs-3" href="#">
+        MYCITY
+      </a>
+
+      <button class="navbar-toggler"
+              type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#navbarNav">
+
+        <span class="navbar-toggler-icon"></span>
+
+      </button>
+
+      <div class="collapse navbar-collapse"
+           id="navbarNav">
+
+        <ul class="navbar-nav ms-auto">
+
+          <li class="nav-item">
+            <a class="nav-link active" href="#">
+              Home
+            </a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="#">
+              Landmarks
+            </a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="#">
+              Tourism
+            </a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="#">
+              Contact
+            </a>
+          </li>
+
+        </ul>
+
+      </div>
+
+    </div>
+
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+
+    <h1>
+      Pune City
+    </h1>
+
+    <p>
+      Explore famous landmarks, culture and beauty of Pune.
+    </p>
+
+  </section>
+
+  <!-- Landmark Section -->
+  <section class="container my-5">
+
+    <div class="row g-4">
+
+      <!-- Shaniwar Wada -->
+      <div class="col-12">
+
+        <div class="landmark-card">
+
+          <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c"
+               alt="Shaniwar Wada">
+
+          <h3 class="fort-title mt-3">
+            Shaniwar Wada
+          </h3>
+
+          <p>
+            Shaniwar Wada is one of the most famous historical
+            forts in Pune. It was built by the Peshwas and is
+            known for its rich Maratha history and architecture.
+          </p>
+
+          <button class="info-btn"
+                  onclick="showFortInfo()">
+
+            View Information
+
+          </button>
+
+          <div id="fortInfo"></div>
+
+        </div>
+
+      </div>
+
+      <!-- Saras Baug -->
+      <div class="col-12">
+
+        <div class="landmark-card">
+
+          <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb"
+               alt="Saras Baug">
+
+          <h3 class="garden-title mt-3">
+            Saras Baug
+          </h3>
+
+          <p>
+            Saras Baug is a popular garden and relaxation place
+            in Pune. People visit this place for peaceful
+            surroundings and the famous Ganpati temple.
+          </p>
+
+          <button class="info-btn"
+                  onclick="showGardenInfo()">
+
+            View Information
+
+          </button>
+
+          <div id="gardenInfo"></div>
+
+        </div>
+
+      </div>
+
+      <!-- Raja Dinkar Kelkar Museum -->
+      <div class="col-12">
+
+        <div class="landmark-card">
+
+          <img src="https://images.unsplash.com/photo-1493246507139-91e8fad9978e"
+               alt="Museum">
+
+          <h3 class="museum-title mt-3">
+            Raja Dinkar Kelkar Museum
+          </h3>
+
+          <p>
+            This museum displays historical artifacts,
+            musical instruments and cultural items that
+            represent the heritage and traditions of India.
+          </p>
+
+          <button class="info-btn"
+                  onclick="showMuseumInfo()">
+
+            View Information
+
+          </button>
+
+          <div id="museumInfo"></div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- Additional Information -->
+  <section class="container my-5">
+
+    <div class="landmark-card">
+
+      <h3 style="color: rgb(80, 40, 120);">
+
+        About Pune City
+      </h3>
+
+      <p>
+        Pune is known as the cultural capital of Maharashtra.
+        The city is famous for educational institutes,
+        historical places and modern industries. Pune has
+        a pleasant climate and attracts tourists from
+        different parts of India.
+      </p>
+
+      <p>
+        The city is also known for IT companies, colleges,
+        traditional food and festivals. Pune combines modern
+        development with rich historical heritage which makes
+        it one of the important cities in Maharashtra.
+      </p>
+
+    </div>
+
+  </section>
+
+  <!-- Footer -->
+  <footer>
+
+    <p class="mb-0">
+      © 2025 MYCITY Pune Website
+    </p>
+
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Landmark Information -->
+  <script>
+
+    function showFortInfo() {
+
+      document.getElementById("fortInfo").innerHTML =
+
+      `
+        <div class="info-box">
+
+          <h5>
+            Shaniwar Wada Information
+          </h5>
+
+          <p>
+            Built in 1732 by the Peshwas.
+            Famous historical fort in Pune.
+            Popular tourist attraction in Maharashtra.
+          </p>
+
+        </div>
+      `;
+
+    }
+
+    function showGardenInfo() {
+
+      document.getElementById("gardenInfo").innerHTML =
+
+      `
+        <div class="info-box">
+
+          <h5>
+            Saras Baug Information
+          </h5>
+
+          <p>
+            Beautiful garden and Ganpati temple.
+            Popular family tourist place in Pune.
+            Known for peaceful environment.
+          </p>
+
+        </div>
+      `;
+
+    }
+
+    function showMuseumInfo() {
+
+      document.getElementById("museumInfo").innerHTML =
+
+      `
+        <div class="info-box">
+
+          <h5>
+            Museum Information
+          </h5>
+
+          <p>
+            Displays historical artifacts and cultural items.
+            Represents Indian heritage and traditions.
+            Famous museum in Pune city.
+          </p>
+
+        </div>
+      `;
+
+    }
+
+  </script>
+
+</body>
+</html>

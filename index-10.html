@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+  <title>Organic Farm Dashboard</title>
+
+  <!-- Bootstrap CSS -->
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+  <style>
+
+    body{
+      background-color: whitesmoke;
+      font-family: Arial, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Navbar */
+
+    .navbar{
+      background-color: rgb(30, 120, 50) !important;
+      padding: 18px;
+    }
+
+    .navbar-brand{
+      color: white !important;
+      font-size: 32px;
+      font-weight: bold;
+    }
+
+    .nav-link{
+      color: white !important;
+      font-size: 18px;
+      margin-left: 20px;
+    }
+
+    .nav-link:hover{
+      color: lightyellow !important;
+    }
+
+    /* Hero */
+
+    .hero{
+      background-color: rgb(60, 160, 80);
+      color: white;
+      text-align: center;
+      padding: 80px 20px;
+    }
+
+    .hero h1{
+      font-size: 50px;
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+
+    .hero p{
+      font-size: 20px;
+    }
+
+    .hero .btn{
+      margin-top: 20px;
+      padding: 12px 28px;
+      font-size: 18px;
+      font-weight: bold;
+      border-radius: 10px;
+    }
+
+    /* Search Box */
+
+    .search-box{
+      background-color: white;
+      padding: 20px;
+      border-radius: 15px;
+      margin-top: -35px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    /* Stats */
+
+    .stat-card{
+      background-color: white;
+      padding: 25px;
+      border-radius: 15px;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      height: 100%;
+    }
+
+    .stat-card h2{
+      color: rgb(30, 120, 50);
+      font-size: 38px;
+      font-weight: bold;
+    }
+
+    .stat-card p{
+      color: gray;
+      margin-top: 10px;
+    }
+
+    /* Section Title */
+
+    .section-title{
+      color: rgb(30, 120, 50);
+      font-weight: bold;
+      margin-bottom: 35px;
+    }
+
+    /* Farm Cards */
+
+    .farm-card{
+      background-color: white;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      transition: 0.3s;
+    }
+
+    .farm-card:hover{
+      transform: translateY(-5px);
+    }
+
+    .farm-card img{
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+    }
+
+    .farm-card h4{
+      color: rgb(30, 120, 50);
+      margin-top: 15px;
+      font-weight: bold;
+    }
+
+    .farm-card p{
+      color: gray;
+      line-height: 1.7;
+    }
+
+    /* Buttons */
+
+    .offer-btn{
+      background-color: rgb(30, 120, 50);
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-weight: bold;
+    }
+
+    .offer-btn:hover{
+      background-color: darkgreen;
+    }
+
+    /* Table */
+
+    table{
+      background-color: white;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    /* Footer */
+
+    footer{
+      background-color: rgb(30, 120, 50);
+      color: white;
+      text-align: center;
+      padding: 18px;
+      margin-top: auto;
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <!-- Navbar -->
+
+  <nav class="navbar navbar-expand-lg navbar-dark">
+
+    <div class="container">
+
+      <a class="navbar-brand"
+         href="#">
+
+         Organic Farm
+
+      </a>
+
+      <button class="navbar-toggler"
+              type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#navbarNav">
+
+        <span class="navbar-toggler-icon"></span>
+
+      </button>
+
+      <div class="collapse navbar-collapse"
+           id="navbarNav">
+
+        <ul class="navbar-nav mx-auto">
+
+          <li class="nav-item">
+            <a class="nav-link active" href="#">
+              Home
+            </a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="#">
+              Products
+            </a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="#">
+              Farming
+            </a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="#">
+              Services
+            </a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="#">
+              Contact
+            </a>
+          </li>
+
+        </ul>
+
+        <button class="btn btn-light">
+          Login
+        </button>
+
+      </div>
+
+    </div>
+
+  </nav>
+
+  <!-- Hero -->
+
+  <section class="hero">
+
+    <div class="container">
+
+      <h1>
+        Welcome to Organic Farm
+      </h1>
+
+      <p>
+        Fresh vegetables, fruits and dairy products
+        directly from healthy organic farms.
+      </p>
+
+      <button class="btn btn-light">
+        Contact Us
+      </button>
+
+    </div>
+
+  </section>
+
+  <!-- Search Box -->
+
+  <div class="container">
+
+    <div class="search-box">
+
+      <form class="d-flex">
+
+        <input class="form-control form-control-lg me-2"
+               type="search"
+               placeholder="Search organic products...">
+
+        <button class="btn btn-success btn-lg">
+          Search
+        </button>
+
+      </form>
+
+    </div>
+
+  </div>
+
+  <!-- Stats -->
+
+  <section class="container my-5">
+
+    <div class="row g-4">
+
+      <div class="col-md-3">
+
+        <div class="stat-card">
+
+          <h2>150+</h2>
+
+          <p>Organic Products</p>
+
+        </div>
+
+      </div>
+
+      <div class="col-md-3">
+
+        <div class="stat-card">
+
+          <h2>50</h2>
+
+          <p>Farm Experts</p>
+
+        </div>
+
+      </div>
+
+      <div class="col-md-3">
+
+        <div class="stat-card">
+
+          <h2>1000+</h2>
+
+          <p>Happy Customers</p>
+
+        </div>
+
+      </div>
+
+      <div class="col-md-3">
+
+        <div class="stat-card">
+
+          <h2>24x7</h2>
+
+          <p>Delivery Support</p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- Farm Products -->
+
+  <section class="container mb-5">
+
+    <h2 class="text-center section-title">
+
+      Organic Farm Products
+
+    </h2>
+
+    <div class="row g-4">
+
+      <!-- Vegetables -->
+
+      <div class="col-12">
+
+        <div class="farm-card">
+
+          <img src="https://images.unsplash.com/photo-1542838132-92c53300491e">
+
+          <div class="p-4 text-center">
+
+            <h4>
+              Organic Vegetables
+            </h4>
+
+            <p>
+              Fresh and healthy vegetables
+              grown naturally without chemicals.
+            </p>
+
+            <button class="offer-btn"
+                    onclick="showOffer()">
+
+              View Offers
+
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Fruits -->
+
+      <div class="col-12">
+
+        <div class="farm-card">
+
+          <img src="https://images.unsplash.com/photo-1610832958506-aa56368176cf">
+
+          <div class="p-4 text-center">
+
+            <h4>
+              Fresh Fruits
+            </h4>
+
+            <p>
+              Naturally grown fruits rich
+              in vitamins and nutrition.
+            </p>
+
+            <button class="offer-btn"
+                    onclick="showOffer()">
+
+              View Offers
+
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Dairy -->
+
+      <div class="col-12">
+
+        <div class="farm-card">
+
+          <img src="https://images.unsplash.com/photo-1563636619-e9143da7973b">
+
+          <div class="p-4 text-center">
+
+            <h4>
+              Organic Dairy
+            </h4>
+
+            <p>
+              Pure organic milk and dairy
+              products for healthy living.
+            </p>
+
+            <button class="offer-btn"
+                    onclick="showOffer()">
+
+              View Offers
+
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- Table -->
+
+  <section class="container mb-5">
+
+    <h2 class="text-center section-title">
+
+      Product Details
+
+    </h2>
+
+    <div class="table-responsive">
+
+      <table class="table table-bordered table-hover text-center">
+
+        <thead class="table-dark">
+
+          <tr>
+
+            <th>Product</th>
+            <th>Category</th>
+            <th>Price</th>
+            <th>Status</th>
+
+          </tr>
+
+        </thead>
+
+        <tbody>
+
+          <tr>
+
+            <td>Organic Vegetables</td>
+            <td>Vegetables</td>
+            <td>₹150/kg</td>
+            <td>Available</td>
+
+          </tr>
+
+          <tr>
+
+            <td>Fresh Fruits</td>
+            <td>Fruits</td>
+            <td>₹200/kg</td>
+            <td>Available</td>
+
+          </tr>
+
+          <tr>
+
+            <td>Organic Milk</td>
+            <td>Dairy</td>
+            <td>₹80/litre</td>
+            <td>Available</td>
+
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </section>
+
+  <!-- Footer -->
+
+  <footer>
+
+    <p class="mb-0">
+      © 2025 Organic Farm Dashboard
+    </p>
+
+  </footer>
+
+  <!-- Bootstrap JS -->
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Alert Function -->
+
+  <script>
+
+    function showOffer(){
+
+      alert(
+        "Special Offer:\n\n20% Discount on Organic Products\nFree Delivery Above ₹999"
+      );
+
+    }
+
+  </script>
+
+</body>
+</html>
+
+
+
+
+---conatact .html
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Contact Us</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+
+    body {
+      background-color: whitesmoke;
+      font-family: Arial, sans-serif;
+    }
+
+    .contact-container {
+      max-width: 700px;
+      margin: 50px auto;
+      background-color: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      color: rgb(20, 40, 80);
+      margin-bottom: 25px;
+      text-align: center;
+    }
+
+    .btn-danger {
+      width: 100%;
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <div class="contact-container">
+
+      <h2>Contact Us</h2>
+
+      <form>
+
+        <div class="mb-3">
+          <label class="form-label">
+            Your Name
+          </label>
+
+          <input type="text"
+                 class="form-control"
+                 placeholder="Enter name">
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">
+            Phone Number
+          </label>
+
+          <input type="tel"
+                 class="form-control"
+                 placeholder="Enter phone number">
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">
+            Message
+          </label>
+
+          <textarea class="form-control"
+                    rows="4"
+                    placeholder="Write your emergency message"></textarea>
+        </div>
+
+        <button type="button"
+                class="btn btn-danger"
+                onclick="showAlert()">
+
+          Send
+
+        </button>
+
+      </form>
+
+    </div>
+
+  </div>
+
+  <script>
+
+    function showAlert() {
+
+      alert("Form Submitted Successfully!");
+
+    }
+
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+  <title>City Car Rental Dashboard</title>
+
+  <!-- Bootstrap CSS -->
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+  <style>
+
+    body{
+      background-color: whitesmoke;
+      font-family: Arial, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Navbar */
+
+    .navbar{
+      background-color: rgb(40, 40, 40) !important;
+      padding: 18px;
+    }
+
+    .navbar-brand{
+      color: white !important;
+      font-size: 32px;
+      font-weight: bold;
+    }
+
+    .nav-link{
+      color: white !important;
+      font-size: 18px;
+      margin-left: 20px;
+    }
+
+    .nav-link:hover{
+      color: lightgray !important;
+    }
+
+    /* Hero */
+
+    .hero{
+      background-color: rgb(70, 70, 70);
+      color: white;
+      text-align: center;
+      padding: 80px 20px;
+    }
+
+    .hero h1{
+      font-size: 50px;
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+
+    .hero p{
+      font-size: 20px;
+    }
+
+    .hero .btn{
+      margin-top: 20px;
+      padding: 12px 28px;
+      font-size: 18px;
+      font-weight: bold;
+      border-radius: 10px;
+    }
+
+    /* Search Box */
+
+    .search-box{
+      background-color: white;
+      padding: 20px;
+      border-radius: 15px;
+      margin-top: -35px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    /* Stats */
+
+    .stat-card{
+      background-color: white;
+      padding: 25px;
+      border-radius: 15px;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      height: 100%;
+    }
+
+    .stat-card h2{
+      color: rgb(40, 40, 40);
+      font-size: 38px;
+      font-weight: bold;
+    }
+
+    .stat-card p{
+      color: gray;
+      margin-top: 10px;
+    }
+
+    /* Section Title */
+
+    .section-title{
+      color: rgb(40, 40, 40);
+      font-weight: bold;
+      margin-bottom: 35px;
+    }
+
+    /* Car Cards */
+
+    .car-card{
+      background-color: white;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      transition: 0.3s;
+    }
+
+    .car-card:hover{
+      transform: translateY(-5px);
+    }
+
+    .car-card img{
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+    }
+
+    .car-card h4{
+      color: rgb(40, 40, 40);
+      margin-top: 15px;
+      font-weight: bold;
+    }
+
+    .car-card p{
+      color: gray;
+      line-height: 1.7;
+    }
+
+    /* Buttons */
+
+    .offer-btn{
+      background-color: rgb(40, 40, 40);
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-weight: bold;
+    }
+
+    .offer-btn:hover{
+      background-color: black;
+    }
+
+    /* Table */
+
+    table{
+      background-color: white;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    /* Footer */
+
+    footer{
+      background-color: rgb(40, 40, 40);
+      color: white;
+      text-align: center;
+      padding: 18px;
+      margin-top: auto;
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <!-- Navbar -->
+
+  <nav class="navbar navbar-expand-lg navbar-dark">
+
+    <div class="container">
+
+      <a class="navbar-brand"
+         href="#">
+
+         City Car Rental
+
+      </a>
+
+      <button class="navbar-toggler"
+              type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#navbarNav">
+
+        <span class="navbar-toggler-icon"></span>
+
+      </button>
+
+      <div class="collapse navbar-collapse"
+           id="navbarNav">
+
+        <ul class="navbar-nav mx-auto">
+
+          <li class="nav-item">
+            <a class="nav-link active" href="#">
+              Home
+            </a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="#">
+              Cars
+            </a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="#">
+              Booking
+            </a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="#">
+              Pricing
+            </a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="#">
+              Contact
+            </a>
+          </li>
+
+        </ul>
+
+        <button class="btn btn-light">
+          Login
+        </button>
+
+      </div>
+
+    </div>
+
+  </nav>
+
+  <!-- Hero -->
+
+  <section class="hero">
+
+    <div class="container">
+
+      <h1>
+        City Car Rental Services
+      </h1>
+
+      <p>
+        Affordable and comfortable car rental
+        services for city and long-distance travel.
+      </p>
+
+      <button class="btn btn-light">
+        Contact Us
+      </button>
+
+    </div>
+
+  </section>
+
+  <!-- Search Box -->
+
+  <div class="container">
+
+    <div class="search-box">
+
+      <form class="d-flex">
+
+        <input class="form-control form-control-lg me-2"
+               type="search"
+               placeholder="Search rental cars...">
+
+        <button class="btn btn-dark btn-lg">
+          Search
+        </button>
+
+      </form>
+
+    </div>
+
+  </div>
+
+  <!-- Stats -->
+
+  <section class="container my-5">
+
+    <div class="row g-4">
+
+      <div class="col-md-3">
+
+        <div class="stat-card">
+
+          <h2>120+</h2>
+
+          <p>Available Cars</p>
+
+        </div>
+
+      </div>
+
+      <div class="col-md-3">
+
+        <div class="stat-card">
+
+          <h2>500+</h2>
+
+          <p>Happy Customers</p>
+
+        </div>
+
+      </div>
+
+      <div class="col-md-3">
+
+        <div class="stat-card">
+
+          <h2>24x7</h2>
+
+          <p>Booking Support</p>
+
+        </div>
+
+      </div>
+
+      <div class="col-md-3">
+
+        <div class="stat-card">
+
+          <h2>50+</h2>
+
+          <p>Luxury Cars</p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- Cars -->
+
+  <section class="container mb-5">
+
+    <h2 class="text-center section-title">
+
+      Rental Car Services
+
+    </h2>
+
+    <div class="row g-4">
+
+      <!-- Luxury Cars -->
+
+      <div class="col-12">
+
+        <div class="car-card">
+
+          <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70">
+
+          <div class="p-4 text-center">
+
+            <h4>
+              Luxury Car Rental
+            </h4>
+
+            <p>
+              Premium luxury cars for weddings,
+              business meetings and special events.
+            </p>
+
+            <button class="offer-btn"
+                    onclick="showOffer()">
+
+              View Charges
+
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- SUV -->
+
+      <div class="col-12">
+
+        <div class="car-card">
+
+          <img src="https://images.unsplash.com/photo-1494976388531-d1058494cdd8">
+
+          <div class="p-4 text-center">
+
+            <h4>
+              SUV and Family Cars
+            </h4>
+
+            <p>
+              Comfortable SUV cars for family
+              trips and long-distance travel.
+            </p>
+
+            <button class="offer-btn"
+                    onclick="showOffer()">
+
+              View Charges
+
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Economy -->
+
+      <div class="col-12">
+
+        <div class="car-card">
+
+          <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d">
+
+          <div class="p-4 text-center">
+
+            <h4>
+              Economy Car Booking
+            </h4>
+
+            <p>
+              Affordable cars for daily office
+              travel and city transportation.
+            </p>
+
+            <button class="offer-btn"
+                    onclick="showOffer()">
+
+              View Charges
+
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- Table -->
+
+  <section class="container mb-5">
+
+    <h2 class="text-center section-title">
+
+      Car Rental Details
+
+    </h2>
+
+    <div class="table-responsive">
+
+      <table class="table table-bordered table-hover text-center">
+
+        <thead class="table-dark">
+
+          <tr>
+
+            <th>Car Type</th>
+            <th>Seats</th>
+            <th>Charges</th>
+            <th>Status</th>
+
+          </tr>
+
+        </thead>
+
+        <tbody>
+
+          <tr>
+
+            <td>Luxury Car</td>
+            <td>4</td>
+            <td>₹5000/day</td>
+            <td>Available</td>
+
+          </tr>
+
+          <tr>
+
+            <td>SUV</td>
+            <td>7</td>
+            <td>₹3000/day</td>
+            <td>Available</td>
+
+          </tr>
+
+          <tr>
+
+            <td>Economy Car</td>
+            <td>4</td>
+            <td>₹1500/day</td>
+            <td>Available</td>
+
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </section>
+
+  <!-- Footer -->
+
+  <footer>
+
+    <p class="mb-0">
+      © 2025 City Car Rental Dashboard
+    </p>
+
+  </footer>
+
+  <!-- Bootstrap JS -->
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Alert Function -->
+
+  <script>
+
+    function showOffer(){
+
+      alert(
+        "Car Rental Charges:\n\nLuxury Car : ₹5000/day\nSUV : ₹3000/day\nEconomy Car : ₹1500/day"
+      );
+
+    }
+
+  </script>
+
+</body>
+</html>
+
+
+
+
+---conatact
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Contact Us</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+
+    body {
+      background-color: whitesmoke;
+      font-family: Arial, sans-serif;
+    }
+
+    .contact-container {
+      max-width: 700px;
+      margin: 50px auto;
+      background-color: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      color: rgb(20, 40, 80);
+      margin-bottom: 25px;
+      text-align: center;
+    }
+
+    .btn-danger {
+      width: 100%;
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <div class="contact-container">
+
+      <h2>Contact Us</h2>
+
+      <form>
+
+        <div class="mb-3">
+          <label class="form-label">
+            Your Name
+          </label>
+
+          <input type="text"
+                 class="form-control"
+                 placeholder="Enter name">
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">
+            Phone Number
+          </label>
+
+          <input type="tel"
+                 class="form-control"
+                 placeholder="Enter phone number">
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">
+            Message
+          </label>
+
+          <textarea class="form-control"
+                    rows="4"
+                    placeholder="Write your emergency message"></textarea>
+        </div>
+
+        <button type="button"
+                class="btn btn-danger"
+                onclick="showAlert()">
+
+          Send
+
+        </button>
+
+      </form>
+
+    </div>
+
+  </div>
+
+  <script>
+
+    function showAlert() {
+
+      alert("Form Submitted Successfully!");
+
+    }
+
+  </script>
+
+</body>
+</html>

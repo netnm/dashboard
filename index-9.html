@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+  <title>SPPU TE-IT Dashboard</title>
+
+  <!-- Bootstrap CSS -->
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+  <!-- Bootstrap Icons -->
+
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <style>
+
+    body{
+      background-color: whitesmoke;
+      font-family: Arial, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Navbar */
+
+    .navbar{
+      background-color: rgb(40, 40, 100) !important;
+      padding: 18px;
+    }
+
+    .navbar-brand{
+      color: white !important;
+      font-size: 32px;
+      font-weight: bold;
+    }
+
+    .nav-link{
+      color: white !important;
+      font-size: 18px;
+      margin-left: 20px;
+    }
+
+    .nav-link:hover{
+      color: lightblue !important;
+    }
+
+    /* Hero */
+
+    .hero{
+      background-color: rgb(60, 60, 140);
+      color: white;
+      text-align: center;
+      padding: 80px 20px;
+    }
+
+    .hero h1{
+      font-size: 50px;
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+
+    .hero p{
+      font-size: 20px;
+    }
+
+    .hero .btn{
+      margin-top: 20px;
+      padding: 12px 28px;
+      font-size: 18px;
+      font-weight: bold;
+      border-radius: 10px;
+    }
+
+    /* Search Box */
+
+    .search-box{
+      background-color: white;
+      padding: 20px;
+      border-radius: 15px;
+      margin-top: -35px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    /* Stats */
+
+    .stat-card{
+      background-color: white;
+      padding: 25px;
+      border-radius: 15px;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      height: 100%;
+    }
+
+    .stat-card h2{
+      color: rgb(40, 40, 100);
+      font-size: 38px;
+      font-weight: bold;
+    }
+
+    .stat-card p{
+      color: gray;
+      margin-top: 10px;
+    }
+
+    /* Section Title */
+
+    .section-title{
+      color: rgb(40, 40, 100);
+      font-weight: bold;
+      margin-bottom: 35px;
+    }
+
+    /* Subject Cards */
+
+    .service-card{
+      background-color: white;
+      border: none;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      overflow: hidden;
+      transition: 0.3s;
+    }
+
+    .service-card:hover{
+      transform: translateY(-5px);
+    }
+
+    .service-card img{
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+    }
+
+    .card-title{
+      color: rgb(40, 40, 100);
+      font-weight: bold;
+      margin-top: 15px;
+    }
+
+    .card-text{
+      color: gray;
+    }
+
+    .service-card .btn{
+      margin-top: 10px;
+      font-weight: bold;
+    }
+
+    /* Table */
+
+    table{
+      background-color: white;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    /* Footer */
+
+    footer{
+      background-color: rgb(40, 40, 100);
+      color: white;
+      text-align: center;
+      padding: 18px;
+      margin-top: auto;
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <!-- Navbar -->
+
+  <nav class="navbar navbar-expand-lg navbar-dark">
+
+    <div class="container">
+
+      <a class="navbar-brand"
+         href="#">
+
+         SPPU TE-IT Portal
+
+      </a>
+
+      <button class="navbar-toggler"
+              type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#navbarNav">
+
+        <span class="navbar-toggler-icon"></span>
+
+      </button>
+
+      <div class="collapse navbar-collapse"
+           id="navbarNav">
+
+        <ul class="navbar-nav mx-auto">
+
+          <li class="nav-item">
+            <a class="nav-link active" href="#">
+              Home
+            </a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="#">
+              Subjects
+            </a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="#">
+              Notes
+            </a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="#">
+              Practicals
+            </a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="#">
+              Contact
+            </a>
+          </li>
+
+        </ul>
+
+        <button class="btn btn-light">
+          Login
+        </button>
+
+      </div>
+
+    </div>
+
+  </nav>
+
+  <!-- Hero -->
+
+  <section class="hero">
+
+    <div class="container">
+
+      <h1>
+        SPPU Third Year IT Syllabus
+      </h1>
+
+      <p>
+        Explore syllabus, practicals and study material
+        for Information Technology students.
+      </p>
+
+      <button class="btn btn-light">
+        View Syllabus
+      </button>
+
+    </div>
+
+  </section>
+
+  <!-- Search Box -->
+
+  <div class="container">
+
+    <div class="search-box">
+
+      <form class="d-flex">
+
+        <input class="form-control form-control-lg me-2"
+               type="search"
+               placeholder="Search subjects, notes...">
+
+        <button class="btn btn-primary btn-lg">
+          Search
+        </button>
+
+      </form>
+
+    </div>
+
+  </div>
+
+  <!-- Stats -->
+
+  <section class="container my-5">
+
+    <div class="row g-4">
+
+      <div class="col-md-3">
+
+        <div class="stat-card">
+
+          <h2>8</h2>
+
+          <p>Total Subjects</p>
+
+        </div>
+
+      </div>
+
+      <div class="col-md-3">
+
+        <div class="stat-card">
+
+          <h2>20+</h2>
+
+          <p>Practical Assignments</p>
+
+        </div>
+
+      </div>
+
+      <div class="col-md-3">
+
+        <div class="stat-card">
+
+          <h2>100+</h2>
+
+          <p>Study Notes</p>
+
+        </div>
+
+      </div>
+
+      <div class="col-md-3">
+
+        <div class="stat-card">
+
+          <h2>95%</h2>
+
+          <p>Result Success</p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- Subjects -->
+
+  <section class="container mb-5">
+
+    <h2 class="text-center section-title">
+
+      TE-IT Subjects
+
+    </h2>
+
+    <div class="row g-4">
+
+      <!-- DBMS -->
+
+      <div class="col-12">
+
+        <div class="service-card">
+
+          <img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4">
+
+          <div class="p-4 text-center">
+
+            <h4 class="card-title">
+              Database Management System
+            </h4>
+
+            <p class="card-text">
+              Learn SQL, normalization,
+              transactions and database concepts.
+            </p>
+
+            <button class="btn btn-primary">
+              View Subject
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- CN -->
+
+      <div class="col-12">
+
+        <div class="service-card">
+
+          <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085">
+
+          <div class="p-4 text-center">
+
+            <h4 class="card-title">
+              Computer Networks
+            </h4>
+
+            <p class="card-text">
+              Understand protocols,
+              communication systems and routing.
+            </p>
+
+            <button class="btn btn-primary">
+              View Subject
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- WAD -->
+
+      <div class="col-12">
+
+        <div class="service-card">
+
+          <img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6">
+
+          <div class="p-4 text-center">
+
+            <h4 class="card-title">
+              Web Application Development
+            </h4>
+
+            <p class="card-text">
+              Learn HTML, CSS, Bootstrap,
+              JavaScript and responsive design.
+            </p>
+
+            <button class="btn btn-primary">
+              View Subject
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- Table -->
+
+  <section class="container mb-5">
+
+    <h2 class="text-center section-title">
+
+      Subject Details
+
+    </h2>
+
+    <div class="table-responsive">
+
+      <table class="table table-bordered table-hover text-center">
+
+        <thead class="table-dark">
+
+          <tr>
+
+            <th>Subject</th>
+            <th>Faculty</th>
+            <th>Credits</th>
+            <th>Status</th>
+
+          </tr>
+
+        </thead>
+
+        <tbody>
+
+          <tr>
+
+            <td>DBMS</td>
+            <td>Prof. Patil</td>
+            <td>4</td>
+            <td>Active</td>
+
+          </tr>
+
+          <tr>
+
+            <td>Computer Networks</td>
+            <td>Prof. Sharma</td>
+            <td>4</td>
+            <td>Active</td>
+
+          </tr>
+
+          <tr>
+
+            <td>WAD</td>
+            <td>Prof. Kulkarni</td>
+            <td>3</td>
+            <td>Active</td>
+
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </section>
+
+  <!-- Footer -->
+
+  <footer>
+
+    <p class="mb-0">
+      © 2025 SPPU TE-IT Dashboard
+    </p>
+
+  </footer>
+
+  <!-- Bootstrap JS -->
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
+
+
+--syallabus 
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Detailed Syllabus</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+
+    body {
+      background-color: whitesmoke;
+      font-family: Arial, sans-serif;
+    }
+
+    .syllabus-container {
+      max-width: 900px;
+      margin: 50px auto;
+      background-color: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      color: rgb(40, 40, 100);
+      text-align: center;
+      margin-bottom: 30px;
+      font-weight: bold;
+    }
+
+    h4 {
+      color: rgb(60, 60, 140);
+      margin-top: 25px;
+    }
+
+    ul {
+      margin-top: 10px;
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <div class="syllabus-container">
+
+      <h2>
+        SPPU TE-IT Detailed Syllabus
+      </h2>
+
+      <!-- DBMS -->
+      <h4>
+        Database Management System
+      </h4>
+
+      <ul>
+        <li>Introduction to DBMS</li>
+        <li>ER Diagram and Relational Model</li>
+        <li>Normalization</li>
+        <li>SQL Queries</li>
+        <li>Transactions and Concurrency</li>
+      </ul>
+
+      <!-- Computer Networks -->
+      <h4>
+        Computer Networks
+      </h4>
+
+      <ul>
+        <li>OSI and TCP/IP Model</li>
+        <li>Network Devices</li>
+        <li>Routing Protocols</li>
+        <li>Transport Layer</li>
+        <li>Network Security Basics</li>
+      </ul>
+
+      <!-- Web Technology -->
+      <h4>
+        Web Technology
+      </h4>
+
+      <ul>
+        <li>HTML and CSS</li>
+        <li>Bootstrap Framework</li>
+        <li>JavaScript Basics</li>
+        <li>Responsive Web Design</li>
+        <li>Frontend Development</li>
+      </ul>
+
+    </div>
+
+  </div>
+
+</body>
+</html>
+
+
+
+--contact
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Contact Us</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+
+    body {
+      background-color: whitesmoke;
+      font-family: Arial, sans-serif;
+    }
+
+    .contact-container {
+      max-width: 700px;
+      margin: 50px auto;
+      background-color: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      color: rgb(20, 40, 80);
+      margin-bottom: 25px;
+      text-align: center;
+    }
+
+    .btn-danger {
+      width: 100%;
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <div class="contact-container">
+
+      <h2>Contact Us</h2>
+
+      <form>
+
+        <div class="mb-3">
+          <label class="form-label">
+            Your Name
+          </label>
+
+          <input type="text"
+                 class="form-control"
+                 placeholder="Enter name">
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">
+            Phone Number
+          </label>
+
+          <input type="tel"
+                 class="form-control"
+                 placeholder="Enter phone number">
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">
+            Message
+          </label>
+
+          <textarea class="form-control"
+                    rows="4"
+                    placeholder="Write your emergency message"></textarea>
+        </div>
+
+        <button type="button"
+                class="btn btn-danger"
+                onclick="showAlert()">
+
+          Send
+
+        </button>
+
+      </form>
+
+    </div>
+
+  </div>
+
+  <script>
+
+    function showAlert() {
+
+      alert("Form Submitted Successfully!");
+
+    }
+
+  </script>
+
+</body>
+</html>

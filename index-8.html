@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+  <title>Water Falls in India</title>
+
+  <!-- Bootstrap CSS -->
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+  <!-- Bootstrap Icons -->
+
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <style>
+
+    body{
+      background-color: whitesmoke;
+      font-family: Arial, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Navbar */
+
+    .navbar{
+      background-color: rgb(20, 80, 120) !important;
+      padding: 18px;
+    }
+
+    .navbar-brand{
+      color: white !important;
+      font-size: 32px;
+      font-weight: bold;
+    }
+
+    .nav-link{
+      color: white !important;
+      font-size: 18px;
+      margin-left: 20px;
+    }
+
+    .nav-link:hover{
+      color: lightblue !important;
+    }
+
+    /* Hero */
+
+    .hero{
+      background-color: rgb(30, 110, 150);
+      color: white;
+      text-align: center;
+      padding: 80px 20px;
+    }
+
+    .hero h1{
+      font-size: 50px;
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+
+    .hero p{
+      font-size: 20px;
+    }
+
+    .hero .btn{
+      margin-top: 20px;
+      padding: 12px 28px;
+      font-size: 18px;
+      font-weight: bold;
+      border-radius: 10px;
+    }
+
+    /* Search Box */
+
+    .search-box{
+      background-color: white;
+      padding: 20px;
+      border-radius: 15px;
+      margin-top: -35px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    /* Stats */
+
+    .stat-card{
+      background-color: white;
+      padding: 25px;
+      border-radius: 15px;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      height: 100%;
+    }
+
+    .stat-card h2{
+      color: rgb(20, 80, 120);
+      font-size: 38px;
+      font-weight: bold;
+    }
+
+    .stat-card p{
+      color: gray;
+      margin-top: 10px;
+    }
+
+    /* Section Title */
+
+    .section-title{
+      color: rgb(20, 80, 120);
+      font-weight: bold;
+      margin-bottom: 35px;
+    }
+
+    /* Waterfall Cards */
+
+    .service-card{
+      background-color: white;
+      border: none;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      overflow: hidden;
+      transition: 0.3s;
+    }
+
+    .service-card:hover{
+      transform: translateY(-5px);
+    }
+
+    .service-card img{
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+    }
+
+    .card-title{
+      color: rgb(20, 80, 120);
+      font-weight: bold;
+      margin-top: 15px;
+    }
+
+    .card-text{
+      color: gray;
+    }
+
+    .service-card .btn{
+      margin-top: 10px;
+      font-weight: bold;
+    }
+
+    /* Table */
+
+    table{
+      background-color: white;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    /* Footer */
+
+    footer{
+      background-color: rgb(20, 80, 120);
+      color: white;
+      text-align: center;
+      padding: 18px;
+      margin-top: auto;
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <!-- Navbar -->
+
+  <nav class="navbar navbar-expand-lg navbar-dark">
+
+    <div class="container">
+
+      <a class="navbar-brand"
+         href="#">
+
+         Indian Water Falls
+
+      </a>
+
+      <button class="navbar-toggler"
+              type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#navbarNav">
+
+        <span class="navbar-toggler-icon"></span>
+
+      </button>
+
+      <div class="collapse navbar-collapse"
+           id="navbarNav">
+
+        <ul class="navbar-nav mx-auto">
+
+          <li class="nav-item">
+            <a class="nav-link active" href="#">
+              Home
+            </a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="#">
+              Water Falls
+            </a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="#">
+              Locations
+            </a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="#">
+              Tourism
+            </a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="#">
+              Contact
+            </a>
+          </li>
+
+        </ul>
+
+        <button class="btn btn-light">
+          Login
+        </button>
+
+      </div>
+
+    </div>
+
+  </nav>
+
+  <!-- Hero -->
+
+  <section class="hero">
+
+    <div class="container">
+
+      <h1>
+        Beautiful Water Falls in India
+      </h1>
+
+      <p>
+        Explore breathtaking waterfalls
+        surrounded by nature and greenery.
+      </p>
+
+      <button class="btn btn-light">
+        Contact Us
+      </button>
+
+    </div>
+
+  </section>
+
+  <!-- Search Box -->
+
+  <div class="container">
+
+    <div class="search-box">
+
+      <form class="d-flex">
+
+        <input class="form-control form-control-lg me-2"
+               type="search"
+               placeholder="Search waterfalls...">
+
+        <button class="btn btn-primary btn-lg">
+          Search
+        </button>
+
+      </form>
+
+    </div>
+
+  </div>
+
+  <!-- Stats -->
+
+  <section class="container my-5">
+
+    <div class="row g-4">
+
+      <div class="col-md-3">
+
+        <div class="stat-card">
+
+          <h2>50+</h2>
+
+          <p>Popular Waterfalls</p>
+
+        </div>
+
+      </div>
+
+      <div class="col-md-3">
+
+        <div class="stat-card">
+
+          <h2>20</h2>
+
+          <p>Tourist Locations</p>
+
+        </div>
+
+      </div>
+
+      <div class="col-md-3">
+
+        <div class="stat-card">
+
+          <h2>15</h2>
+
+          <p>Adventure Spots</p>
+
+        </div>
+
+      </div>
+
+      <div class="col-md-3">
+
+        <div class="stat-card">
+
+          <h2>24x7</h2>
+
+          <p>Travel Support</p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- Waterfalls -->
+
+  <section class="container mb-5">
+
+    <h2 class="text-center section-title">
+
+      Famous Water Falls
+
+    </h2>
+
+    <div class="row g-4">
+
+      <!-- Jog Falls -->
+
+      <div class="col-12">
+
+        <div class="service-card">
+
+          <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb">
+
+          <div class="p-4 text-center">
+
+            <h4 class="card-title">
+              Jog Falls
+            </h4>
+
+            <p class="card-text">
+              One of the highest waterfalls
+              located in Karnataka.
+            </p>
+
+            <button class="btn btn-primary">
+              View Location
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Dudhsagar -->
+
+      <div class="col-12">
+
+        <div class="service-card">
+
+          <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee">
+
+          <div class="p-4 text-center">
+
+            <h4 class="card-title">
+              Dudhsagar Falls
+            </h4>
+
+            <p class="card-text">
+              Famous four-tier waterfall
+              located in Goa.
+            </p>
+
+            <button class="btn btn-primary">
+              View Location
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Athirappilly -->
+
+      <div class="col-12">
+
+        <div class="service-card">
+
+          <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e">
+
+          <div class="p-4 text-center">
+
+            <h4 class="card-title">
+              Athirappilly Falls
+            </h4>
+
+            <p class="card-text">
+              Beautiful waterfall surrounded
+              by green forests in Kerala.
+            </p>
+
+            <button class="btn btn-primary">
+              View Location
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- Table -->
+
+  <section class="container mb-5">
+
+    <h2 class="text-center section-title">
+
+      Waterfall Details
+
+    </h2>
+
+    <div class="table-responsive">
+
+      <table class="table table-bordered table-hover text-center">
+
+        <thead class="table-dark">
+
+          <tr>
+
+            <th>Waterfall</th>
+            <th>State</th>
+            <th>Height</th>
+            <th>Status</th>
+
+          </tr>
+
+        </thead>
+
+        <tbody>
+
+          <tr>
+
+            <td>Jog Falls</td>
+            <td>Karnataka</td>
+            <td>830 ft</td>
+            <td>Open</td>
+
+          </tr>
+
+          <tr>
+
+            <td>Dudhsagar Falls</td>
+            <td>Goa</td>
+            <td>1017 ft</td>
+            <td>Open</td>
+
+          </tr>
+
+          <tr>
+
+            <td>Athirappilly Falls</td>
+            <td>Kerala</td>
+            <td>80 ft</td>
+            <td>Open</td>
+
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </section>
+
+  <!-- Footer -->
+
+  <footer>
+
+    <p class="mb-0">
+      © 2025 Water Falls in India
+    </p>
+
+  </footer>
+
+  <!-- Bootstrap JS -->
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
+
+
+
+--how to reach 
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>How to Reach</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+
+    body {
+      background-color: whitesmoke;
+      font-family: Arial, sans-serif;
+    }
+
+    .reach-container {
+      max-width: 800px;
+      margin: 50px auto;
+      background-color: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      color: rgb(20, 80, 120);
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    .btn-primary {
+      background-color: rgb(20, 80, 120);
+      border: none;
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <div class="reach-container">
+
+      <h2>
+        How to Reach Water Falls
+      </h2>
+
+      <p>
+        <strong>By Air:</strong>
+        Nearest airports are Goa Airport,
+        Kochi Airport and Hubli Airport.
+      </p>
+
+      <p>
+        <strong>By Train:</strong>
+        Major railway stations are well connected
+        to nearby waterfall locations.
+      </p>
+
+      <p>
+        <strong>By Road:</strong>
+        State transport buses and taxis are
+        available from nearby cities.
+      </p>
+
+      <div class="text-center mt-4">
+
+        <button class="btn btn-primary">
+
+          Open Google Maps
+
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</body>
+</html>
